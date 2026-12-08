@@ -25,6 +25,14 @@ router.post("/signup", async (req, res) => {
   const name = String(req.body.name || "").trim();
   const email = String(req.body.email || "").trim().toLowerCase();
   const password = String(req.body.password || "");
+  const allowedEmails = (process.env.ALLOWED_SIGNUP_EMAILS || "")
+    .split(",")
+    .map((entry) => entry.trim().toLowerCase())
+    .filter(Boolean);
+
+  if (!allowedEmails.includes(email)) {
+    return res.status(403).json({ message: "Account creation is limited to email addresses approved by the workspace owner." });
+  }
   if (name.length < 2 || name.length > 80) return res.status(400).json({ message: "Enter a name between 2 and 80 characters." });
   if (!/^\S+@\S+\.\S+$/.test(email)) return res.status(400).json({ message: "Enter a valid email address." });
   if (password.length < 8 || password.length > 128) return res.status(400).json({ message: "Choose a password with at least 8 characters." });

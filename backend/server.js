@@ -45,14 +45,31 @@ const requireAuth = require("./middleware/requireAuth");
 
 const app = express();
 
+const allowedOrigins = (process.env.FRONTEND_URL || "")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
 // ======================================================
 // MIDDLEWARE
 // ======================================================
 
-app.use(cors());
+app.use(cors({
+  origin(origin, callback) {
+    // Allow command-line and service-to-service requests without an Origin header.
+    if (!origin || process.env.NODE_ENV !== "production" || allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+    return callback(new Error("This website is not allowed to access the API."));
+  },
+}));
 app.use(express.json());
 app.use("/api/auth", authRoutes);
 app.use("/api", requireAuth);
+
+app.get("/healthz", (req, res) => {
+  res.json({ status: "success" });
+});
 
 // ======================================================
 // API ROUTES
@@ -126,6 +143,14 @@ app.use((req, res) => {
   });
 });
 
+app.use((error, req, res, next) => {
+  if (error.message === "This website is not allowed to access the API.") {
+    return res.status(403).json({ message: error.message });
+  }
+  console.error("Request failed:", error.message);
+  return res.status(500).json({ message: "Internal server error." });
+});
+
 // ======================================================
 // SERVER
 // ======================================================
@@ -134,6 +159,13 @@ const PORT = process.env.PORT || 5000;
 
 const startServer = async () => {
   try {
+    for (const key of ["MONGO_URI", "AUTH_SECRET"]) {
+      if (!process.env[key]) throw new Error(`${key} is not configured`);
+    }
+    if (process.env.NODE_ENV === "production" && allowedOrigins.length === 0) {
+      throw new Error("FRONTEND_URL is not configured for production");
+    }
+
     await connectDB();
 
     app.listen(PORT, () => {

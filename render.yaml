@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: psa-inventory-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false
+      - key: AUTH_SECRET
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: ALLOWED_SIGNUP_EMAILS
+        sync: false
+      - key: ADMIN_EMAILS
+        sync: false

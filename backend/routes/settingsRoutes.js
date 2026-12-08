@@ -1,6 +1,7 @@
 
 const express = require("express");
 const Setting = require("../models/Setting");
+const requireAdmin = require("../middleware/requireAdmin");
 
 const router = express.Router();
 
@@ -20,7 +21,7 @@ router.get("/", async (req, res) => {
 });
 
 // Update settings
-router.put("/", async (req, res) => {
+router.put("/", requireAdmin, async (req, res) => {
   try {
     let settings = await Setting.findOne();
 
