@@ -28,6 +28,7 @@ import {
   ArrowRight,
   MoreHorizontal,
   LogOut,
+  Sparkles,
 } from "lucide-react";
 
 import "./App.css";
@@ -47,6 +48,7 @@ import EmployeesManager from "./components/EmployeesManager";
 import TrackingManager from "./components/TrackingManager";
 import ReportsPage from "./components/ReportsPage";
 import SettingsManager from "./components/SettingsManager";
+import KnowledgeChat from "./pages/KnowledgeChat";
 
 const API = apiUrl("reports/summary");
 const PRODUCTS_API = apiUrl("products");
@@ -66,6 +68,7 @@ const menuItems = [
   { name: "Export Reports", icon: FileBarChart },
   { name: "Settings", icon: Settings },
   { name: "Help Center", icon: CircleHelp },
+  { name: "Knowledge AI", icon: Sparkles },
 ];
 
 function Dashboard({ openInventory, openWarehouses, openShipments, openOrders }) {
@@ -288,6 +291,9 @@ function App() {
 
       case "Help Center":
         return <HelpCenter />;
+
+      case "Knowledge AI":
+        return <KnowledgeChat />;
 
       default:
         return <ModulePage title={activeMenu} />;

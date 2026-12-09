@@ -42,6 +42,7 @@ const reportRoutes = require("./routes/reportRoutes");
 const settingsRoutes = require("./routes/settingsRoutes");
 const authRoutes = require("./routes/authRoutes");
 const requireAuth = require("./middleware/requireAuth");
+const { askQuestion } = require("../general_knowledge_bot/server");
 
 const app = express();
 
@@ -107,6 +108,7 @@ app.use("/api/reports", reportRoutes);
 
 // Settings
 app.use("/api/settings", settingsRoutes);
+app.post("/api/knowledge/ask", askQuestion);
 
 // ======================================================
 // HOME / API STATUS
