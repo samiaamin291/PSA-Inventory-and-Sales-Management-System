@@ -27,7 +27,7 @@ The dataset is a small reference set, not a model and not a list of every possib
    npm run dev:web
    ```
 
-6. Sign in to the app and select **Knowledge AI** from the sidebar.
+6. Sign in to the app and select **PSA AI** from the sidebar.
 
 If dependencies have not been installed on this computer yet, run `npm install --prefix backend` and `npm install --prefix web` first.
 

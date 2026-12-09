@@ -68,7 +68,7 @@ const menuItems = [
   { name: "Export Reports", icon: FileBarChart },
   { name: "Settings", icon: Settings },
   { name: "Help Center", icon: CircleHelp },
-  { name: "Knowledge AI", icon: Sparkles },
+  { name: "PSA AI", icon: Sparkles },
 ];
 
 function Dashboard({ openInventory, openWarehouses, openShipments, openOrders }) {
@@ -292,7 +292,7 @@ function App() {
       case "Help Center":
         return <HelpCenter />;
 
-      case "Knowledge AI":
+      case "PSA AI":
         return <KnowledgeChat />;
 
       default:

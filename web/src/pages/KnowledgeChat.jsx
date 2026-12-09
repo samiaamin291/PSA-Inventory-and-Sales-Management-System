@@ -60,8 +60,8 @@ function KnowledgeChat() {
     <section className="knowledge-page">
       <div className="knowledge-heading">
         <div>
-          <span className="knowledge-eyebrow"><Sparkles size={14} /> YOUR LOCAL AI ASSISTANT</span>
-          <h1>General Knowledge</h1>
+          <span className="knowledge-eyebrow"><Sparkles size={14} /> YOUR LOCAL PSA ASSISTANT</span>
+          <h1>PSA AI</h1>
           <p>Ask a question. The assistant checks its starter knowledge and can search Wikipedia for more information.</p>
         </div>
         {messages.length > 0 && <button className="knowledge-reset" type="button" onClick={resetChat}><RotateCcw size={15} /> New chat</button>}
@@ -83,7 +83,7 @@ function KnowledgeChat() {
               <article className={`knowledge-message ${message.role}`} key={`${message.role}-${index}`}>
                 <div className="knowledge-avatar">{message.role === "assistant" ? <Sparkles size={16} /> : "You"}</div>
                 <div className="knowledge-message-body">
-                  <strong>{message.role === "assistant" ? "Knowledge Assistant" : "You"}</strong>
+                  <strong>{message.role === "assistant" ? "PSA AI" : "You"}</strong>
                   <p>{message.content}</p>
                   {message.role === "assistant" && (message.sources?.length > 0 || message.matchedDataset) && (
                     <div className="knowledge-sources">
